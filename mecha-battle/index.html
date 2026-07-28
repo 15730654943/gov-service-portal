@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素机甲对战 PIXEL MECHA BATTLE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <div id="hud">
+      <div class="player-hud left">
+        <div class="name">P1 RED</div>
+        <div class="bar"><div id="hp1" class="hp"></div></div>
+      </div>
+      <div id="center-text">VS</div>
+      <div class="player-hud right">
+        <div class="name">P2 BLUE</div>
+        <div class="bar"><div id="hp2" class="hp"></div></div>
+      </div>
+    </div>
+
+    <canvas id="game" width="800" height="450"></canvas>
+
+    <div id="controls">
+      <span><b>A/D</b> 移动</span>
+      <span><b>W</b> 跳跃</span>
+      <span><b>J</b> 攻击</span>
+      <span><b>K</b> 防御(按住)</span>
+      <span><b>R</b> 重开</span>
+    </div>
+
+    <div id="overlay">
+      <h1 id="overlay-title">像素机甲对战</h1>
+      <p id="overlay-sub">按 ENTER 开始战斗</p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

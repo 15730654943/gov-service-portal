@@ -1,0 +1,121 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --px: 'Courier New', monospace;
+  --red: #ff4757;
+  --blue: #3498db;
+  --bg: #1a1a2e;
+}
+
+html, body {
+  height: 100%;
+  background: #0d0d1a;
+  font-family: var(--px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+#game-wrap {
+  position: relative;
+  width: 800px;
+  max-width: 96vw;
+}
+
+#hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #16162a;
+  border: 3px solid #2a2a4a;
+  border-bottom: none;
+}
+
+.player-hud { width: 42%; }
+.player-hud .name {
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  text-shadow: 2px 2px 0 #000;
+}
+.player-hud.left .name { color: var(--red); }
+.player-hud.right .name { color: var(--blue); text-align: right; }
+
+.bar {
+  height: 18px;
+  background: #000;
+  border: 2px solid #fff;
+  overflow: hidden;
+  position: relative;
+}
+.player-hud.right .bar { transform: scaleX(-1); }
+
+.hp {
+  height: 100%;
+  width: 100%;
+  transition: width 0.18s linear;
+  background: linear-gradient(90deg, #2ecc71, #27ae60);
+  background-size: 8px 8px;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.25) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.25) 50%, rgba(255,255,255,.25) 75%, transparent 75%);
+}
+.hp.low { background: #e67e22; }
+.hp.crit { background: var(--red); }
+
+#center-text {
+  font-size: 20px;
+  font-weight: bold;
+  color: #f1c40f;
+  text-shadow: 2px 2px 0 #000;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #2c2c54;
+  border: 3px solid #2a2a4a;
+  border-top: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  padding: 8px;
+  background: #16162a;
+  border: 3px solid #2a2a4a;
+  border-top: none;
+  font-size: 12px;
+  color: #aaa;
+}
+#controls b { color: #f1c40f; }
+
+#overlay {
+  position: absolute;
+  inset: 30px 0 30px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 25, 0.82);
+  text-align: center;
+  transition: opacity 0.3s;
+}
+#overlay.hidden { opacity: 0; pointer-events: none; }
+#overlay h1 {
+  font-size: 38px;
+  color: #f1c40f;
+  letter-spacing: 4px;
+  text-shadow: 4px 4px 0 #000, 0 0 18px #f1c40f55;
+  margin-bottom: 10px;
+}
+#overlay p { font-size: 16px; color: #fff; letter-spacing: 1px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
