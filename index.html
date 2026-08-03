@@ -2,272 +2,942 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>渝快办 · 政务服务网</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>像素机甲对战 - Pixel Mecha Battle</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--blue:#1a73e8;--blue-dark:#1557b0;--blue-light:#e8f0fe;--blue-bg:#f0f6ff;--text:#1a1a1a;--text2:#555;--text3:#999;--border:#e8e8e8;--bg:#f5f7fa;--card:#fff;--radius:8px;--shadow:0 2px 12px rgba(0,0,0,.06)}
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
-a{color:var(--blue);text-decoration:none}a:hover{color:var(--blue-dark)}
-.header{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
-.header-top{max-width:1200px;margin:0 auto;display:flex;align-items:center;padding:12px 24px;gap:24px}
-.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:700;color:var(--blue);white-space:nowrap}
-.logo span{font-size:14px;color:var(--text3);font-weight:400}
-.search-bar{flex:1;max-width:520px;display:flex;border:2px solid var(--blue);border-radius:4px;overflow:hidden}
-.search-bar input{flex:1;border:none;padding:10px 16px;font-size:14px;outline:none}
-.search-bar button{background:var(--blue);color:#fff;border:none;padding:0 24px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:6px}
-.search-bar button:hover{background:var(--blue-dark)}
-.header-right{display:flex;align-items:center;gap:16px;font-size:14px}
-.header-right a{color:var(--text2)}
-.hot-tags{max-width:1200px;margin:0 auto;padding:0 24px 10px;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text3);flex-wrap:wrap}
-.hot-tags span{color:var(--text3)}
-.hot-tags a{color:var(--text2);padding:2px 8px;border-radius:3px;transition:all .2s}.hot-tags a:hover{color:var(--blue);background:var(--blue-light)}
-.main-nav{background:var(--blue);display:flex;justify-content:center}
-.main-nav a{color:rgba(255,255,255,.9);padding:12px 28px;font-size:15px;transition:all .2s}
-.main-nav a:hover,.main-nav a.active{background:rgba(255,255,255,.15);color:#fff;text-decoration:none}
-.hero{background:linear-gradient(135deg,#1a73e8 0%,#4a9af5 50%,#7bb8f7 100%);position:relative;overflow:hidden;min-height:200px}
-.hero-bg{position:absolute;right:0;top:0;bottom:0;width:50%;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath d='M200 10 L230 90 L310 90 L250 140 L270 220 L200 170 L130 220 L150 140 L90 90 L170 90Z' fill='white'/%3E%3Crect x='170' y='220' width='60' height='70' fill='white'/%3E%3C/svg%3E") center/contain no-repeat}
-.hero-inner{max-width:1200px;margin:0 auto;padding:32px 24px;display:flex;gap:24px;position:relative;z-index:1}
-.hero-card{background:rgba(255,255,255,.95);border-radius:12px;padding:24px;backdrop-filter:blur(10px)}
-.hero-left{flex:1;min-width:0}
-.hero-left h2{font-size:20px;color:var(--blue);margin-bottom:8px}
-.hero-left p{font-size:13px;color:var(--text2);margin-bottom:16px}
-.hero-left .btn-view{display:inline-block;padding:8px 20px;background:var(--blue);color:#fff;border-radius:20px;font-size:13px;cursor:pointer}
-.hero-right{width:320px;flex-shrink:0}
-.user-info{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.user-avatar{width:40px;height:40px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:20px}
-.user-name{font-size:16px;font-weight:600}
-.user-status{font-size:13px;color:var(--text3)}
-.rec-title{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
-.rec-title::before{content:''}
-.rec-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rec-list a{font-size:13px;color:var(--text2);padding:6px 10px;background:var(--bg);border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.rec-list a:hover{color:var(--blue);background:var(--blue-light)}
-.main-content{max-width:1200px;margin:0 auto;padding:24px;width:100%;flex:1}
-.tab-section{margin-bottom:32px}
-.tab-bar{display:flex;border-bottom:2px solid var(--border);margin-bottom:20px}
-.tab-bar .tab{padding:12px 24px;font-size:16px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s}
-.tab-bar .tab.active{color:var(--blue);border-bottom-color:var(--blue)}
-.tab-bar .tab:hover{color:var(--blue)}
-.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
-.cat-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.cat-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.cat-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px}
-.cat-header h3{font-size:16px;font-weight:600}
-.cat-items{display:flex;flex-direction:column;gap:6px}
-.cat-items a{font-size:13px;color:var(--text2);padding:4px 0;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cat-items a:hover{color:var(--blue)}
-.more-link{text-align:right;margin-bottom:20px}
-.more-link a{font-size:13px;color:var(--text3)}
-.bundle-section,.featured-section,.map-section{margin-bottom:32px}
-.bundle-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.bundle-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s}
-.bundle-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.1)}
-.bundle-icon{font-size:32px}
-.bundle-card h4{font-size:14px;margin-bottom:4px}
-.bundle-card p{font-size:12px;color:var(--text3)}
-.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.section-header h2{font-size:20px;font-weight:700}
-.featured-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.featured-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:all .2s}
-.featured-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.1)}
-.featured-img{height:120px;background:linear-gradient(135deg,var(--blue-light),#c5d9f7);display:flex;align-items:center;justify-content:center;font-size:40px}
-.featured-card .fc-body{padding:14px}
-.featured-card h4{font-size:15px;margin-bottom:4px}
-.featured-card p{font-size:12px;color:var(--text3)}
-.map-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.map-placeholder{background:var(--card);border-radius:var(--radius);height:280px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:14px;position:relative;overflow:hidden}
-.map-placeholder::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#e8f4f8,#d0e8f0);opacity:.5}
-.map-placeholder span{position:relative;z-index:1}
-.center-list{display:flex;flex-direction:column;gap:12px}
-.center-item{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;gap:12px}
-.center-num{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
-.center-info h4{font-size:14px;margin-bottom:4px}
-.center-info p{font-size:12px;color:var(--text3);line-height:1.6}
-.site-footer{background:#1a2332;color:rgba(255,255,255,.6);padding:32px 24px 16px;margin-top:auto}
-.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:24px}
-.footer-col h4{color:#fff;font-size:14px;margin-bottom:12px}
-.footer-col p,.footer-col a{font-size:13px;color:rgba(255,255,255,.5);line-height:2;display:block}
-.footer-col a:hover{color:rgba(255,255,255,.8)}
-.footer-bottom{max-width:1200px;margin:0 auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:12px;color:rgba(255,255,255,.4)}
-.card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:20px}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:6px;font-size:14px;border:none;cursor:pointer;transition:all .2s;font-weight:500}
-.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-dark)}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text)}.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
-.btn-sm{padding:6px 14px;font-size:13px}
-.form-group{margin-bottom:16px}.form-group label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-.form-group input,.form-group textarea,.form-group select{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:6px;font-size:14px;outline:none;transition:border-color .2s}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,115,232,.1)}
-.form-group textarea{resize:vertical;min-height:80px}
-.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:500}
-.badge-pending{background:#fef3c7;color:#92400e}.badge-processing{background:var(--blue-light);color:#1e40af}
-.badge-approved{background:#dcfce7;color:#166534}.badge-rejected{background:#fee2e2;color:#991b1b}.badge-completed{background:#d1fae5;color:#065f46}
-.breadcrumb{font-size:13px;color:var(--text3);margin-bottom:16px}.breadcrumb a{color:var(--text3)}.breadcrumb a:hover{color:var(--blue)}
-.empty-state{text-align:center;padding:48px 24px;color:var(--text3)}.empty-state .icon{font-size:48px;margin-bottom:12px}
-.service-list{display:flex;flex-direction:column;gap:12px}
-.service-item{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;transition:all .2s}
-.service-item:hover{box-shadow:0 4px 16px rgba(0,0,0,.1)}
-.service-info h3{font-size:16px;margin-bottom:6px}.service-info p{font-size:13px;color:var(--text2)}
-.service-meta{display:flex;gap:16px;font-size:12px;color:var(--text3);margin-top:6px}
-.workflow-timeline{position:relative;padding-left:32px;margin:20px 0}
-.workflow-timeline::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--border)}
-.wf-step{position:relative;padding:16px 0}.wf-step::before{content:'';position:absolute;left:-25px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--border);border:2px solid var(--bg);z-index:1}
-.wf-step.done::before{background:#16a34a}.wf-step.current::before{background:var(--blue);box-shadow:0 0 0 4px rgba(26,115,232,.2)}
-.wf-step h4{font-size:15px;margin-bottom:4px}.wf-step p{font-size:13px;color:var(--text3)}
-.admin-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 120px)}
-.admin-sidebar{background:#1a2332;color:#fff;padding:20px 0}
-.admin-sidebar .menu-item{display:flex;align-items:center;gap:10px;padding:12px 24px;color:rgba(255,255,255,.7);cursor:pointer;transition:all .2s;font-size:14px}
-.admin-sidebar .menu-item:hover,.admin-sidebar .menu-item.active{background:rgba(255,255,255,.1);color:#fff}
-.admin-content{padding:24px;overflow:auto}
-.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-.admin-header h2{font-size:22px}
-.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:24px}
-.dash-card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border-left:4px solid var(--blue)}
-.dash-card .dc-num{font-size:32px;font-weight:700;color:var(--blue)}.dash-card .dc-label{font-size:13px;color:var(--text3);margin-top:4px}
-.dash-card.warn{border-left-color:#f59e0b}.dash-card.ok{border-left-color:#16a34a}.dash-card.err{border-left-color:#dc2626}
-.login-box{max-width:400px;margin:60px auto;background:var(--card);border-radius:var(--radius);padding:40px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
-.login-box h2{text-align:center;margin-bottom:8px}.login-box p{text-align:center;color:var(--text3);font-size:14px;margin-bottom:24px}
-table{width:100%;border-collapse:collapse}th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}
-th{background:#f8fafc;font-weight:600;color:var(--text3);font-size:13px}tr:hover{background:#f8fafc}
-.toast{position:fixed;top:80px;right:24px;padding:14px 24px;border-radius:var(--radius);color:#fff;font-size:14px;z-index:300;animation:slideIn .3s ease}
-.toast-success{background:#16a34a}.toast-error{background:#dc2626}
-@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-.filter-bar{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.filter-bar select,.filter-bar input{padding:8px 14px;border:1px solid var(--border);border-radius:6px;font-size:14px;outline:none}
-@media(max-width:768px){
-.header-top{flex-wrap:wrap}.search-bar{order:3;max-width:100%;flex-basis:100%}
-.hero-inner{flex-direction:column}.hero-right{width:100%}
-.cat-grid,.bundle-grid,.featured-grid{grid-template-columns:repeat(2,1fr)}
-.map-layout{grid-template-columns:1fr}
-.footer-inner{grid-template-columns:1fr}
-.admin-layout{grid-template-columns:1fr}
-.admin-sidebar{display:flex;overflow-x:auto;padding:10px 0}
-}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+  }
+
+  #game-wrapper {
+    position: relative;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border: 3px solid #333;
+    box-shadow: 0 0 40px rgba(0, 150, 255, 0.3), inset 0 0 20px rgba(0, 0, 0, 0.5);
+  }
+
+  #game-canvas {
+    display: block;
+    width: 960px;
+    height: 540px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background: #1a1a2e;
+  }
+
+  #controls-overlay {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Courier New', monospace;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+
+  #controls-overlay span {
+    background: rgba(0,0,0,0.6);
+    padding: 4px 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  @media (max-width: 1000px) {
+    #game-canvas { width: 100vw; height: 56.25vw; }
+  }
 </style>
 </head>
 <body>
-<div class="header">
-<div class="header-top">
-<div class="logo">渝快办 <span>| 渝快办 办愉快</span></div>
-<div class="search-bar"><input id="globalSearch" placeholder="请输入关键词" /><button onclick="doGlobalSearch()">&#128269; 搜索</button></div>
-<div class="header-right"><a href="#/track">我要查询</a><a href="#/admin">个人中心</a></div>
-</div>
-<div class="hot-tags" id="hotTags"><span>热门搜索：</span></div>
-</div>
-<div class="main-nav" id="mainNav">
-<a href="#/" data-nav="home">首页</a>
-<a href="#/services" data-nav="services">办事大厅</a>
-<a href="#/track" data-nav="track">办件查询</a>
-<a href="#/admin" data-nav="admin">审批管理</a>
-</div>
-<div id="app"></div>
-<div class="site-footer">
-<div class="footer-inner">
-<div class="footer-col"><h4>联系我们</h4><p>地址：重庆市渝中区人民路232号</p><p>12345政务服务便民热线</p></div>
-<div class="footer-col"><h4>相关站点</h4><a href="#">国家政务服务平台</a><a href="#">重庆市人民政府网站</a><a href="#">全国投资项目在线审批监管平台</a></div>
-<div class="footer-col" style="text-align:right"><h4>扫码进入"渝快办"APP</h4><div style="width:80px;height:80px;background:rgba(255,255,255,.1);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:rgba(255,255,255,.3)">二维码</div></div>
-</div>
-<div class="footer-bottom"><p>网站地图 | 关于我们 | 新手指南</p><p style="margin-top:8px">主办单位：重庆市人民政府办公厅 &nbsp; 承办单位：重庆市大数据应用发展管理局</p></div>
+<div id="game-wrapper">
+  <canvas id="game-canvas" width="320" height="180"></canvas>
+  <div id="controls-overlay">
+    <span>P1: W跳 A← D→ F攻击 S防御</span>
+    <span>P2: ↑跳 ←→移动 J攻击 K防御</span>
+  </div>
 </div>
 <script>
-const SUPABASE_URL='https://jiabvnkhjriaurxlczlk.supabase.co';
-const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImppYWJ2bmtoanJpYXVyeGxjemxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ3MDgyNTcsImV4cCI6MjEwMDI4NDI1N30.1y2f31bWsUID42Y2-L_CGCPApNo2I7g60Q9TO2d5LTg';
-const DEMO_MODE=SUPABASE_URL==='YOUR_SUPABASE_URL';
-let sb;
-if(DEMO_MODE){
-const _db={
-service_zones:[{id:1,name:'个人事务',icon:'👤',description:'个人证件、社保等与个人相关的服务事项',sort_order:1},{id:2,name:'企业服务',icon:'',description:'企业注册、经营许可等企业相关服务事项',sort_order:2},{id:3,name:'住房保障',icon:'🏠',description:'房屋建设、规划许可等住房相关服务事项',sort_order:3},{id:4,name:'社会保障',icon:'🛡️',description:'社保、医保、就业等社会保障类服务事项',sort_order:4},{id:5,name:'教育服务',icon:'🎓',description:'学历认证、资格考试等教育相关服务事项',sort_order:5},{id:6,name:'医疗健康',icon:'🏥',description:'医疗机构、卫生许可等健康相关服务事项',sort_order:6}],
-service_categories:[{id:1,name:'证件办理',zone_id:1,sort_order:1},{id:2,name:'户籍管理',zone_id:1,sort_order:2},{id:3,name:'工商注册',zone_id:2,sort_order:1},{id:4,name:'经营许可',zone_id:2,sort_order:2},{id:5,name:'房屋建设',zone_id:3,sort_order:1},{id:6,name:'公积金',zone_id:3,sort_order:2},{id:7,name:'社会保险',zone_id:4,sort_order:1},{id:8,name:'就业服务',zone_id:4,sort_order:2},{id:9,name:'学历认证',zone_id:5,sort_order:1},{id:10,name:'资格考试',zone_id:5,sort_order:2},{id:11,name:'医疗机构',zone_id:6,sort_order:1},{id:12,name:'卫生许可',zone_id:6,sort_order:2}],
-services:[{id:1,name:'身份证办理',category_id:1,zone_id:1,description:'办理居民身份证首次申领、换领、补领业务',required_materials:['户口簿','近期一寸免冠照片','原身份证(换领时)'],processing_time:'10个工作日',office:'户籍窗口'},{id:2,name:'护照申请',category_id:1,zone_id:1,description:'因私普通护照首次申请及换发、补发',required_materials:['身份证','户口簿','近期免冠照片','申请表'],processing_time:'15个工作日',office:'出入境窗口'},{id:3,name:'驾驶证换领',category_id:1,zone_id:1,description:'机动车驾驶证到期换领、损毁换领',required_materials:['身份证','原驾驶证','体检报告','一寸照片2张'],processing_time:'5个工作日',office:'交通管理窗口'},{id:4,name:'户口迁移',category_id:2,zone_id:1,description:'市内外户口迁移、落户登记',required_materials:['身份证','户口簿','迁移证明材料','接收证明'],processing_time:'15个工作日',office:'户籍窗口'},{id:5,name:'营业执照办理',category_id:3,zone_id:2,description:'个体工商户及企业营业执照注册办理',required_materials:['身份证','经营场所证明','公司章程','注册申请表'],processing_time:'5个工作日',office:'工商窗口'},{id:6,name:'食品经营许可证',category_id:4,zone_id:2,description:'食品生产经营活动许可申请',required_materials:['营业执照','经营场所平面图','食品安全管理制度','健康证'],processing_time:'20个工作日',office:'市场监管窗口'},{id:7,name:'建设工程规划许可证',category_id:5,zone_id:3,description:'新建、改建、扩建工程的规划许可',required_materials:['土地使用权证','设计方案','施工图纸','环评报告'],processing_time:'30个工作日',office:'规划窗口'},{id:8,name:'社保申领',category_id:7,zone_id:4,description:'城镇职工基本养老保险参保登记',required_materials:['身份证','劳动合同','一寸照片','参保登记表'],processing_time:'10个工作日',office:'社保窗口'},{id:9,name:'医保办理',category_id:7,zone_id:4,description:'城镇职工及居民基本医疗保险参保登记',required_materials:['身份证','户口簿','一寸照片','参保申请表'],processing_time:'10个工作日',office:'医保窗口'},{id:10,name:'学历认证',category_id:9,zone_id:5,description:'国内学历学位证书认证服务',required_materials:['身份证','毕业证书','学位证书','认证申请表'],processing_time:'15个工作日',office:'教育窗口'},{id:11,name:'教师资格证',category_id:10,zone_id:5,description:'中小学教师资格认定申请',required_materials:['身份证','学历证书','体检报告','普通话证书','照片'],processing_time:'30个工作日',office:'教育窗口'}],
-workflow_templates:[{id:1,service_id:1,step_order:1,step_name:'提交申请',description:'群众提交申请材料，窗口受理'},{id:2,service_id:1,step_order:2,step_name:'材料审核',description:'工作人员审核材料完整性和真实性'},{id:3,service_id:1,step_order:3,step_name:'制证中',description:'审核通过，进入制证流程'},{id:4,service_id:1,step_order:4,step_name:'领取证件',description:'通知群众领取证件'},{id:5,service_id:2,step_order:1,step_name:'提交申请',description:'群众提交护照申请材料'},{id:6,service_id:2,step_order:2,step_name:'材料审核',description:'出入境管理部门审核材料'},{id:7,service_id:2,step_order:3,step_name:'审批中',description:'上级审批'},{id:8,service_id:2,step_order:4,step_name:'制证中',description:'制作护照'},{id:9,service_id:2,step_order:5,step_name:'领取证件',description:'通知申请人领取护照'},{id:10,service_id:5,step_order:1,step_name:'提交申请',description:'提交工商注册材料'},{id:11,service_id:5,step_order:2,step_name:'材料审核',description:'工商窗口审核材料'},{id:12,service_id:5,step_order:3,step_name:'审批中',description:'工商部门审批'},{id:13,service_id:5,step_order:4,step_name:'发放执照',description:'颁发营业执照'},{id:14,service_id:8,step_order:1,step_name:'提交申请',description:'提交社保参保材料'},{id:15,service_id:8,step_order:2,step_name:'材料审核',description:'社保窗口审核材料'},{id:16,service_id:8,step_order:3,step_name:'参保登记',description:'完成参保登记'},{id:17,service_id:8,step_order:4,step_name:'发放社保卡',description:'制作并发放社保卡'}],
-hot_searches:[{id:1,keyword:'高考成绩查询',sort_order:1},{id:2,keyword:'义务教育入学',sort_order:2},{id:3,keyword:'开办企业',sort_order:3},{id:4,keyword:'新生儿出生',sort_order:4},{id:5,keyword:'社会保险',sort_order:5}],
-recommended_services:[{id:1,name:'公共场所卫生许可（新办）',service_id:6,tag:'',sort_order:1},{id:2,name:'医师执业注册（执业注册）',service_id:null,tag:'',sort_order:2},{id:3,name:'内资企业及分支机构设立登...',service_id:5,tag:'',sort_order:3},{id:4,name:'企业社会保险登记',service_id:8,tag:'',sort_order:4}],
-featured_columns:[{id:1,title:'高效办成一件事',subtitle:'全场景政务服务新体系',icon:'⚡',sort_order:1},{id:2,title:'开办企业',subtitle:'企业开办登记一表全办理',icon:'🏢',sort_order:2},{id:3,title:'投资项目服务',subtitle:'投资项目全周期网上服务',icon:'',sort_order:3},{id:4,title:'工程建设项目审批',subtitle:'工程建设项目"一网通办"',icon:'🏗️',sort_order:4}],
-service_bundles:[{id:1,name:'新生儿出生一件事',description:'新生儿出生相关事项集成办理',icon:'👶',service_ids:[1,4,8,9],sort_order:1},{id:2,name:'义务教育入学一件事',description:'义务教育入学相关事项集成办理',icon:'',service_ids:[10],sort_order:2},{id:3,name:'残疾人服务一件事',description:'残疾人相关服务事项集成办理',icon:'',service_ids:[1,8,9],sort_order:3},{id:4,name:'退休一件事',description:'退休相关事项集成办理',icon:'👴',service_ids:[1,8,9],sort_order:4}],
-service_centers:[{id:1,name:'重庆市渝中区政务服务中心不动产...',address:'重庆市渝中区人和街93号',hours:'周一至周五 09:00-12:30 14:00-18:00',distance:'1009m',sort_order:1},{id:2,name:'重庆市渝中区政务服务中心社会保...',address:'重庆市渝中区中山一路218号',hours:'周一至周五 09:00-12:30 13:00-17:00',distance:'1009m',sort_order:2}],
-citizen_applications:[{id:1,tracking_no:'ZW20260720143022001',service_id:1,service_name:'身份证办理',citizen_name:'张三',citizen_id_no:'500101199001011234',citizen_phone:'13800138001',citizen_email:'zhangsan@qq.com',materials:{},current_step:3,total_steps:4,status:'processing',remark:'',created_at:new Date(Date.now()-864e5*2).toISOString(),updated_at:new Date(Date.now()-864e5).toISOString()},{id:2,tracking_no:'ZW20260721095830002',service_id:5,service_name:'营业执照办理',citizen_name:'李四',citizen_id_no:'500102198505052345',citizen_phone:'13900139002',citizen_email:'lisi@163.com',materials:{},current_step:2,total_steps:4,status:'processing',remark:'材料齐全',created_at:new Date(Date.now()-864e5).toISOString(),updated_at:new Date(Date.now()-432e5).toISOString()},{id:3,tracking_no:'ZW20260722102015003',service_id:8,service_name:'社保申领',citizen_name:'王五',citizen_id_no:'500103199203033456',citizen_phone:'13700137003',citizen_email:'',materials:{},current_step:1,total_steps:4,status:'pending',remark:'',created_at:new Date(Date.now()-36e5).toISOString(),updated_at:new Date(Date.now()-36e5).toISOString()}],
-application_steps:[],
-audit_logs:[{id:1,action:'提交申请',target_type:'application',target_id:1,detail:'群众 张三 提交了办件 ZW202607201430220001',operator:'张三',created_at:new Date(Date.now()-864e5*2).toISOString()},{id:2,action:'受理办件',target_type:'application',target_id:1,detail:'admin@gov.cn 对办件 ZW202607201430220001 受理办件',operator:'admin@gov.cn',created_at:new Date(Date.now()-864e5*1.5).toISOString()},{id:3,action:'提交申请',target_type:'application',target_id:2,detail:'群众 李四 提交了办件 ZW20260721095830002',operator:'李四',created_at:new Date(Date.now()-864e5).toISOString()},{id:4,action:'受理办件',target_type:'application',target_id:2,detail:'admin@gov.cn 对办件 ZW20260721095830002 受理办件',operator:'admin@gov.cn',created_at:new Date(Date.now()-432e5).toISOString()},{id:5,action:'提交申请',target_type:'application',target_id:3,detail:'群众 王五 提交了办件 ZW20260722102015003',operator:'王五',created_at:new Date(Date.now()-36e5).toISOString()}],
-approval_staff:[{id:1,name:'张主任',role:'admin',is_active:true},{id:2,name:'李审批',role:'approver',is_active:true},{id:3,name:'王审批',role:'approver',is_active:true}]
-};
-_db.citizen_applications.forEach(a=>{for(let i=1;i<=a.total_steps;i++){const wf=_db.workflow_templates.filter(w=>w.service_id===a.service_id).find(w=>w.step_order===i);let st='waiting',op=null,ct=null,rm='';if(i<a.current_step){st='completed';op='系统';ct=new Date(new Date(a.created_at).getTime()+i*36e5).toISOString();rm='已完成'}else if(i===a.current_step){st=a.status==='pending'?'pending':'processing';op=a.status==='pending'?null:'窗口工作人员';rm=st==='processing'?'处理中':''}_db.application_steps.push({id:_db.application_steps.length+1,application_id:a.id,step_order:i,step_name:wf?wf.step_name:'第'+i+'步',status:st,operator:op,remark:rm,completed_at:ct})}});
-let _nid={citizen_applications:_db.citizen_applications.length+1,application_steps:_db.application_steps.length+1,audit_logs:_db.audit_logs.length+1};
-class _QB{constructor(t){this._t=t;this._f=[];this._o=null;this._l=null;this._sel='*';this._cnt=false;this._head=false}select(c,opts){this._sel=c||'*';if(opts?.count)this._cnt=true;if(opts?.head)this._head=true;return this}eq(c,v){this._f.push({c,o:'eq',v});return this}neq(c,v){this._f.push({c,o:'neq',v});return this}ilike(c,p){this._f.push({c,o:'ilike',v:p});return this}gte(c,v){this._f.push({c,o:'gte',v});return this}order(c,opts){this._o={c,desc:opts?.ascending===false};return this}limit(n){this._l=n;return this}single(){this._single=true;return this}_exec(){let rows=[...(_db[this._t]||[])];for(const f of this._f){rows=rows.filter(r=>{const v=r[f.c];if(f.o==='eq')return v==f.v;if(f.o==='neq')return v!=f.v;if(f.o==='ilike'){const p=f.v.replace(/%/g,'');return String(v||'').toLowerCase().includes(p.toLowerCase())}if(f.o==='gte')return new Date(v)>=new Date(f.v);return true})}if(this._o){const d=this._o.desc?-1:1;rows.sort((a,b)=>{const va=a[this._o.c],vb=b[this._o.c];return va<vb?-d:va>vb?d:0})}if(this._l)rows=rows.slice(0,this._l);if(this._sel&&this._sel!=='*'&&!this._head)rows=rows.map(r=>this._resolve(r,this._sel));return rows}_resolve(row,sel){const r={...row};const re=/(\w+)\(([^)]+)\)/g;let m;while((m=re.exec(sel))!==null){const[,tbl,cols]=m;if(tbl==='service_zones'&&row.zone_id!==undefined){const z=_db.service_zones.find(z=>z.id===row.zone_id);if(z)r.service_zones=cols.split(',').reduce((o,c)=>{o[c.trim()]=z[c.trim()];return o},{})}else if(tbl==='service_categories'&&row.category_id!==undefined){const c2=_db.service_categories.find(c=>c.id===row.category_id);if(c2)r.service_categories=cols.split(',').reduce((o,c)=>{o[c.trim()]=c2[c.trim()];return o},{})}else if(tbl==='application_steps'&&row.id!==undefined){r.application_steps=_db.application_steps.filter(s=>s.application_id===row.id).sort((a,b)=>a.step_order-b.step_order)}}return r}then(resolve){if(this._cnt&&this._head){let rows=[...(_db[this._t]||[])];for(const f of this._f){rows=rows.filter(r=>{const v=r[f.c];if(f.o==='eq')return v==f.v;if(f.o==='gte')return new Date(v)>=new Date(f.v);return true})}return resolve({data:null,count:rows.length,error:null})}const rows=this._exec();if(this._single)return resolve({data:rows[0]||null,error:rows[0]?null:{message:'Not found'}});return resolve({data:rows,error:null,count:rows.length})}}
-sb={from(t){return new _QB(t)},async insert(t,records){const arr=Array.isArray(records)?records:[records];const tb=_db[t]||(_db[t]=[]);const res=arr.map(r=>{const row={...r,id:_nid[t]?_nid[t]++:(tb.length+1)};if(t==='citizen_applications'&&!row.tracking_no)row.tracking_no='ZW'+Date.now()+String(Math.floor(Math.random()*1e4)).padStart(4,'0');if(t==='citizen_applications'){row.created_at=row.created_at||new Date().toISOString();row.updated_at=row.updated_at||new Date().toISOString()}if(t==='audit_logs')row.created_at=row.created_at||new Date().toISOString();tb.push(row);return row});return{data:Array.isArray(records)?res:res[0],error:null}},async update(t,updates){return{eq:async(c,v)=>{const rows=_db[t]||[];rows.forEach(r=>{if(r[c]==v)Object.assign(r,updates)});return{data:null,error:null}}}},auth:{async getSession(){const s=sessionStorage?.getItem?.('demo_user');return{data:{session:s?{user:JSON.parse(s)}:null}}},async signInWithPassword({email,password}){if(password.length>=4){const user={id:'demo-1',email};try{sessionStorage.setItem('demo_user',JSON.stringify(user))}catch(e){}return{data:{user,session:{user}},error:null}}return{data:null,error:{message:'密码错误（演示模式请输入至少4位密码）'}}},async signOut(){try{sessionStorage.removeItem('demo_user')}catch(e){}currentUser=null;staffInfo=null}}};
-const _of=sb.from.bind(sb);sb.from=function(t){const qb=_of(t);qb.insert=function(rec){const r=sb.insert(t,rec);const ch={select(){return ch},single(){return ch},then(fn){return r.then(x=>fn(x))}};return ch};qb.update=function(u){const fs=[];const ex=async()=>{const rows=_db[t]||[];rows.forEach(r=>{if(fs.every(f=>r[f.c]==f.v))Object.assign(r,u)});return{data:null,error:null}};const af=(c,v)=>{fs.push({c,v});return ch};const ch={eq:af,then(fn){return ex().then(fn)}};return ch};return qb};
-document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.style.cssText='background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;text-align:center;padding:6px 16px;font-size:13px;font-weight:500';b.textContent='演示模式 — 数据为内置演示数据，刷新后重置';document.getElementById('app').parentNode.insertBefore(b,document.getElementById('app'))});
-}else{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}
+// ============================================================
+//  PIXEL MECHA BATTLE - 像素机甲对战
+//  Internal resolution: 320x180, scaled to display
+//  Two-player local versus fighting game
+// ============================================================
 
-let currentUser=null,staffInfo=null;
-const $=s=>document.querySelector(s);
-const toast=(msg,type='success')=>{const t=document.createElement('div');t.className=`toast toast-${type}`;t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3e3)};
-const statusBadge=s=>{const m={pending:['待受理','pending'],processing:['办理中','processing'],approved:['已通过','approved'],rejected:['已驳回','rejected'],completed:['已完成','completed']};const[t,c]=m[s]||[s,'pending'];return`<span class="badge badge-${c}">${t}</span>`};
-const formatDate=d=>d?new Date(d).toLocaleString('zh-CN'):'-';
-const updateNav=()=>{document.querySelectorAll('#mainNav a').forEach(a=>{a.classList.toggle('active',location.hash.startsWith(a.getAttribute('href')))})};
-const routes={};
-function router(){updateNav();const hash=location.hash||'#/';const path=hash.slice(1);for(const[pattern,handler]of Object.entries(routes)){const regex=new RegExp('^'+pattern.replace(/:\w+/g,'([^/]+)')+'$');const match=path.match(regex);if(match){handler(...match.slice(1));return}}routes['/']()}
-window.addEventListener('hashchange',router);
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+const W = 320, H = 180;
 
-routes['/']=async()=>{
-const[hotR,recR,featR,bundleR,centerR]=await Promise.all([sb.from('hot_searches').select('*').order('sort_order'),sb.from('recommended_services').select('*').order('sort_order'),sb.from('featured_columns').select('*').order('sort_order'),sb.from('service_bundles').select('*').order('sort_order'),sb.from('service_centers').select('*').order('sort_order')]);
-const hot=hotR.data||[],rec=recR.data||[],feat=featR.data||[],bundles=bundleR.data||[],centers=centerR.data||[];
-const htEl=$('#hotTags');if(htEl)htEl.innerHTML='<span>热门搜索：</span>'+hot.map(h=>`<a href="#/services?q=${encodeURIComponent(h.keyword)}">${h.keyword}</a>`).join(' ');
-document.getElementById('app').innerHTML=`
-<div class="hero"><div class="hero-bg"></div><div class="hero-inner">
-<div class="hero-card hero-left"><h2>川渝通办专区</h2><p>无差别受理 同标准办理</p><div class="btn-view" onclick="location.hash='#/services'">点击查看</div></div>
-<div class="hero-card hero-right"><div class="user-info"><div class="user-avatar">👤</div><div><div class="user-name">*能</div><div class="user-status">办理中 0</div></div></div><div class="rec-title">推荐服务 <a href="#" style="font-size:12px;color:var(--text3);font-weight:400;margin-left:auto" onclick="event.preventDefault()">换一换</a></div><div class="rec-list">${rec.map(r=>`<a href="${r.service_id?'#/apply/'+r.service_id:'#/services'}">${r.name}</a>`).join('')}</div></div>
-</div></div>
-<div class="main-content">
-<div class="tab-section"><div class="tab-bar" id="homeTabs"><div class="tab active" data-tab="personal" onclick="switchHomeTab(this)">个人服务</div><div class="tab" data-tab="legal" onclick="switchHomeTab(this)">法人服务</div><div class="tab" data-tab="tips" onclick="switchHomeTab(this)">便民提示</div></div><div id="homeTabContent"></div></div>
-<div class="bundle-section"><div class="section-header"><h2>关联事项集成办</h2><div class="more-link"><a href="#/services">查看更多 &gt;&gt;</a></div></div><div class="bundle-grid">${bundles.map(b=>`<div class="bundle-card" onclick="location.hash='#/services'"><div class="bundle-icon">${b.icon||'📋'}</div><div><h4>${b.name}</h4><p>${b.description||''}</p></div></div>`).join('')}</div></div>
-<div class="featured-section"><div class="section-header"><h2>特色专栏</h2><div class="more-link"><a href="#/services">查看更多 &gt;&gt;</a></div></div><div class="featured-grid">${feat.map(f=>`<div class="featured-card" onclick="location.hash='#/services'"><div class="featured-img">${f.icon||'📌'}</div><div class="fc-body"><h4>${f.title}</h4><p>${f.subtitle||''}</p></div></div>`).join('')}</div></div>
-<div class="map-section"><div class="section-header"><h2>政务服务地图</h2><div class="more-link"><a href="#">进入政务地图 &gt;</a></div></div><div class="map-layout"><div class="map-placeholder"><span> 重庆市人民政府附近办事大厅地图</span></div><div class="center-list">${centers.map((c,i)=>`<div class="center-item"><div class="center-num">${i+1}</div><div class="center-info"><h4>${c.name}</h4><p>${c.hours}<br>${c.distance} | ${c.address}</p></div></div>`).join('')}</div></div></div>
-</div>`;
-loadHomeTab('personal');
+// ---- Color Palette ----
+const PALETTE = {
+  white:        '#ffffff',
+  black:        '#0a0a0a',
+  dark:         '#111122',
+  p1_primary:   '#3377ff',
+  p1_secondary: '#66aaff',
+  p1_light:     '#aaddff',
+  p1_visor:     '#00ff88',
+  p1_dark:      '#1a3388',
+  p2_primary:   '#ff3355',
+  p2_secondary: '#ff7799',
+  p2_light:     '#ffbbcc',
+  p2_visor:     '#ffdd00',
+  p2_dark:      '#991133',
+  sky_top:      '#0f0f23',
+  sky_bot:      '#1a1a3e',
+  ground:       '#2a2a3a',
+  ground_line:  '#3a3a5a',
+  building1:    '#1a1a2e',
+  building2:    '#16162a',
+  building3:    '#12122a',
+  window_dark:  '#2a2a4e',
+  window_lit:   '#ffdd6633',
+  hit_flash:    '#ffffff',
+  shield:       '#44ddff',
+  damage_text:  '#ff4444',
 };
 
-window.switchHomeTab=function(el){document.querySelectorAll('#homeTabs .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');loadHomeTab(el.dataset.tab)};
-async function loadHomeTab(tab){const el=$('#homeTabContent');if(!el)return;el.innerHTML='<div class="empty-state"><div class="icon">⏳</div><p>加载中...</p></div>';
-const allR=await sb.from('services').select('*,service_categories(name),service_zones(name,icon)').order('created_at',{ascending:false});
-const allServices=allR.data||[];const catMap={};
-const catIcons={'证件办理':'','户籍管理':'📋','工商注册':'🏢','经营许可':'','房屋建设':'🏠','公积金':'💰','社会保险':'🛡️','就业服务':'💼','学历认证':'🎓','资格考试':'📝','医疗机构':'🏥','卫生许可':'🩺'};
-const catColors={'证件办理':'#e3f2fd','户籍管理':'#e8f5e9','工商注册':'#fff3e0','经营许可':'#fce4ec','房屋建设':'#f3e5f5','公积金':'#e0f7fa','社会保险':'#e8eaf6','就业服务':'#fff8e1','学历认证':'#efebe9','资格考试':'#f1f8e9','医疗机构':'#e0f2f1','卫生许可':'#fbe9e7'};
-allServices.forEach(s=>{const catName=s.service_categories?.name||'其他';if(!catMap[catName])catMap[catName]={icon:catIcons[catName]||'📋',color:catColors[catName]||'#f5f5f5',items:[]};catMap[catName].items.push(s)});
-const cats=Object.entries(catMap);
-el.innerHTML=`<div class="more-link" style="margin-bottom:16px"><a href="#/services">查看更多 &gt;&gt;</a></div><div class="cat-grid">${cats.map(([name,{icon,color,items}])=>`<div class="cat-card"><div class="cat-header"><div class="cat-icon" style="background:${color}">${icon}</div><h3>${name}</h3></div><div class="cat-items">${items.slice(0,3).map(s=>`<a href="#/apply/${s.id}">${s.name}</a>`).join('')}</div></div>`).join('')}</div>`}
+// ---- Pixel Art Sprite Data ----
+// Each sprite is a 2D array of color keys:
+//  . = transparent, P = primary, S = secondary, L = light,
+//  V = visor, D = dark, R = rival accent
 
-window.doGlobalSearch=()=>{const q=$('#globalSearch').value.trim();if(q)location.hash='#/services?q='+encodeURIComponent(q)};
+const MECHA_W = 14;
+const MECHA_H = 18;
 
-routes['/services']=async()=>{const q=new URLSearchParams(location.hash.split('?')[1]||'').get('q')||'';document.getElementById('app').innerHTML=`<div class="main-content"><div class="breadcrumb"><a href="#/">首页</a> / 办事大厅</div><h2 style="font-size:22px;margin-bottom:16px">办事大厅</h2><div class="filter-bar"><input id="searchInput" placeholder="搜索事项名称..." value="${q}" style="flex:1;min-width:200px" /><select id="zoneFilter"><option value="">全部专区</option></select><button class="btn btn-primary btn-sm" onclick="filterServices()">筛选</button></div><div class="service-list" id="serviceList"><div class="empty-state"><div class="icon"></div><p>加载中...</p></div></div></div>`;const zonesR=await sb.from('service_zones').select('*').order('sort_order');const zf=$('#zoneFilter');(zonesR.data||[]).forEach(z=>{const o=document.createElement('option');o.value=z.id;o.textContent=z.name;zf.appendChild(o)});loadServices()};
-window.filterServices=()=>loadServices();
-async function loadServices(){const q=$('#searchInput')?.value||'';const zoneId=$('#zoneFilter')?.value;let query=sb.from('services').select('*,service_zones(name,icon)').order('created_at',{ascending:false});if(q)query=query.ilike('name',`%${q}%`);if(zoneId)query=query.eq('zone_id',zoneId);const r=await query;const list=$('#serviceList');if(!list)return;if(!r.data||r.data.length===0){list.innerHTML='<div class="empty-state"><div class="icon"></div><p>暂无匹配的事项</p></div>';return}list.innerHTML=r.data.map(s=>`<div class="service-item"><div class="service-info"><h3>${s.service_zones?.icon||''} ${s.name}</h3><p>${s.description||''}</p><div class="service-meta"><span>🏷️ ${s.service_zones?.name||''}</span><span>🕐 ${s.processing_time}</span><span>📍 ${s.office}</span></div></div><div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="location.hash='#/service/${s.id}'">详情</button><button class="btn btn-primary btn-sm" onclick="location.hash='#/apply/${s.id}'">办理</button></div></div>`).join('')}
+const SPRITE_IDLE = [
+  '...DDDD....',
+  '..DPPPPD...',
+  '.DPSSSPD...',
+  '.DPSSSPD...',
+  '.DPVVVPD...',
+  '..DPPPPD...',
+  '.DDPPPPDD..',
+  'DDPSSSPPDD.',
+  '.DPSSSPPD..',
+  '.DPSSSPPD..',
+  '..DPPPPP...',
+  '..DDPPDD...',
+  '.DDP..PDD..',
+  '.PP....PP..',
+  '.PP....PP..',
+  '.PR....RP..',
+  '.PP....PP..',
+  '..P....P...',
+];
 
-routes['/service/:id']=async(id)=>{const[serviceR,workflowR]=await Promise.all([sb.from('services').select('*,service_zones(name,icon),service_categories(name)').eq('id',id).single(),sb.from('workflow_templates').select('*').eq('service_id',id).order('step_order')]);const s=serviceR.data;const steps=workflowR.data||[];if(!s){document.getElementById('app').innerHTML='<div class="main-content"><div class="empty-state"><div class="icon">❌</div><p>事项不存在</p></div></div>';return}document.getElementById('app').innerHTML=`<div class="main-content"><div class="breadcrumb"><a href="#/">首页</a> / <a href="#/services">办事大厅</a> / ${s.service_zones?.name||''} / ${s.name}</div><div style="display:grid;grid-template-columns:1fr 320px;gap:24px"><div><div class="card"><h2 style="margin-bottom:12px">${s.service_zones?.icon||''} ${s.name}</h2><p style="color:var(--text2);margin-bottom:16px">${s.description||''}</p><div style="display:flex;gap:24px;font-size:14px;color:var(--text3)"><span>🕐 ${s.processing_time}</span><span>📍 ${s.office}</span></div></div><div class="card"><h3 style="margin-bottom:16px">📋 所需材料</h3><ul style="padding-left:20px;line-height:2;color:var(--text2)">${(s.required_materials||[]).map(m=>`<li>${m}</li>`).join('')}</ul></div><div class="card"><h3 style="margin-bottom:16px">📝 办理流程</h3><div class="workflow-timeline">${steps.map(st=>`<div class="wf-step"><h4>第${st.step_order}步：${st.step_name}</h4><p>${st.description||''}</p></div>`).join('')}</div></div></div><div><div class="card" style="text-align:center;position:sticky;top:80px"><h3 style="margin-bottom:12px">在线办理</h3><p style="font-size:13px;color:var(--text3);margin-bottom:20px">点击按钮开始提交申请</p><button class="btn btn-primary" style="width:100%" onclick="location.hash='#/apply/${s.id}'">立即申请</button><button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="location.hash='#/services'">返回大厅</button></div></div></div></div>`};
+const SPRITE_WALK1 = [
+  '...DDDD....',
+  '..DPPPPD...',
+  '.DPSSSPD...',
+  '.DPSSSPD...',
+  '.DPVVVPD...',
+  '..DPPPPD...',
+  '.DDPPPPDD..',
+  'DDPSSSPPDD.',
+  '.DPSSSPPD..',
+  '.DPSSSPPD..',
+  '..DPPPPPP..',
+  '..DDPPDD...',
+  '.DDP..PDD..',
+  '.PP....PP..',
+  '.PP....PP..',
+  '..P....PP..',
+  '..PP..PP...',
+  '...P..P....',
+];
 
-routes['/apply/:id']=async(id)=>{const[serviceR,workflowR]=await Promise.all([sb.from('services').select('*').eq('id',id).single(),sb.from('workflow_templates').select('*').eq('service_id',id).order('step_order')]);const s=serviceR.data;const steps=workflowR.data||[];if(!s){document.getElementById('app').innerHTML='<div class="main-content"><div class="empty-state"><div class="icon">❌</div><p>事项不存在</p></div></div>';return}document.getElementById('app').innerHTML=`<div class="main-content"><div class="breadcrumb"><a href="#/">首页</a> / <a href="#/service/${s.id}">${s.name}</a> / 在线申请</div><div class="card" style="max-width:700px"><h2 style="margin-bottom:8px">📝 在线申请 - ${s.name}</h2><p style="color:var(--text3);margin-bottom:24px">请如实填写以下信息，带 <span style="color:#dc2626">*</span> 为必填项</p><form id="applyForm" onsubmit="submitApplication(event,${s.id},${steps.length})"><h3 style="font-size:15px;margin-bottom:12px;color:var(--blue)">申请人信息</h3><div class="form-group"><label>姓名 <span style="color:#dc2626">*</span></label><input name="citizen_name" required /></div><div class="form-group"><label>身份证号 <span style="color:#dc2626">*</span></label><input name="citizen_id_no" required placeholder="18位身份证号码" maxlength="18" /></div><div class="form-group"><label>联系电话 <span style="color:#dc2626">*</span></label><input name="citizen_phone" required type="tel" placeholder="11位手机号码" /></div><div class="form-group"><label>电子邮箱</label><input name="citizen_email" type="email" /></div><h3 style="font-size:15px;margin:20px 0 12px;color:var(--blue)">申请材料</h3>${(s.required_materials||[]).map((m,i)=>`<div class="form-group"><label>${m}</label><input name="material_${i}" placeholder="请输入${m}编号或说明" /></div>`).join('')}<div class="form-group"><label>备注说明</label><textarea name="remark" placeholder="如有特殊情况请在此说明"></textarea></div><div style="display:flex;gap:12px;margin-top:24px"><button type="submit" class="btn btn-primary" style="flex:1">提交申请</button><button type="button" class="btn btn-outline" onclick="history.back()">取消</button></div></form></div></div>`};
+const SPRITE_WALK2 = [
+  '...DDDD....',
+  '..DPPPPD...',
+  '.DPSSSPD...',
+  '.DPSSSPD...',
+  '.DPVVVPD...',
+  '..DPPPPD...',
+  '.DDPPPPDD..',
+  'DDPSSSPPDD.',
+  '.DPSSSPPD..',
+  '.DPSSSPPD..',
+  '..DPPPPP...',
+  '..DDPPDD...',
+  '.DDP..PDD..',
+  '.PP....PP..',
+  '.PP....PP..',
+  '.PP....P...',
+  '..PP..PP...',
+  '...P..P....',
+];
 
-window.submitApplication=async(e,serviceId,totalSteps)=>{e.preventDefault();const form=e.target;const fd=new FormData(form);const materials={};for(const[k,v]of fd.entries()){if(k.startsWith('material_'))materials[k]=v}const{data,error}=await sb.from('citizen_applications').insert({service_id:serviceId,service_name:form.closest('.card').querySelector('h2').textContent.replace('📝 在线申请 - ',''),citizen_name:fd.get('citizen_name'),citizen_id_no:fd.get('citizen_id_no'),citizen_phone:fd.get('citizen_phone'),citizen_email:fd.get('citizen_email')||null,materials:materials,total_steps:totalSteps||1,current_step:1,status:'pending',remark:fd.get('remark')||null}).select().single();if(error){toast('提交失败：'+error.message,'error');return}const stepsToInsert=[];for(let i=1;i<=(totalSteps||1);i++)stepsToInsert.push({application_id:data.id,step_order:i,step_name:i===1?'待受理':'第'+i+'步',status:i===1?'pending':'waiting'});if(stepsToInsert.length)await sb.from('application_steps').insert(stepsToInsert);await sb.from('audit_logs').insert({action:'提交申请',target_type:'application',target_id:data.id,detail:`群众 ${fd.get('citizen_name')} 提交了办件 ${data.tracking_no}`,operator:fd.get('citizen_name')});document.getElementById('app').innerHTML=`<div class="main-content"><div class="card" style="max-width:500px;margin:40px auto;text-align:center"><div style="font-size:64px;margin-bottom:16px">✅</div><h2 style="margin-bottom:8px">申请提交成功</h2><p style="color:var(--text3);margin-bottom:20px">请保存以下办件编号，用于查询办理进度</p><div style="background:var(--blue-light);padding:16px;border-radius:8px;margin-bottom:20px"><div style="font-size:13px;color:var(--text3)">办件编号</div><div style="font-size:24px;font-weight:700;color:var(--blue);letter-spacing:2px">${data.tracking_no}</div></div><div style="display:flex;gap:12px"><button class="btn btn-primary" style="flex:1" onclick="location.hash='#/track?no=${data.tracking_no}'">查询进度</button><button class="btn btn-outline" style="flex:1" onclick="location.hash='#/'">返回首页</button></div></div></div>`};
+const SPRITE_ATTACK = [
+  '...DDDD....',
+  '..DPPPPD...',
+  '.DPSSSPD...',
+  '.DPSSSPD...',
+  '.DPVVVPD...',
+  '..DPPPPD...',
+  '.DDPPPPDD..',
+  'DDPSSSPPDD.',
+  '.DPSSSPPD..',
+  '.DPSSSPPD..',
+  '..DPPPPPP..',
+  '..DDPDD....',
+  '.DDP.DDD...',
+  '.PP..PPPD..',
+  '.PP...PP...',
+  '.PP...PP...',
+  '..P...PP...',
+  '.....PP....',
+];
 
-routes['/track']=()=>{const q=new URLSearchParams(location.hash.split('?')[1]||'').get('no')||'';document.getElementById('app').innerHTML=`<div class="main-content"><div class="breadcrumb"><a href="#/">首页</a> / 办件查询</div><div class="card" style="max-width:600px"><h2 style="margin-bottom:16px">🔍 办件查询</h2><p style="color:var(--text3);margin-bottom:20px">输入办件编号查询办理进度</p><div style="display:flex;gap:12px"><input id="trackInput" value="${q}" placeholder="请输入办件编号" style="flex:1;padding:12px 16px;border:1px solid var(--border);border-radius:6px;font-size:15px" /><button class="btn btn-primary" onclick="doTrack()">查询</button></div></div><div id="trackResult" style="max-width:600px"></div></div>`;if(q)doTrack()};
-window.doTrack=async()=>{const no=$('#trackInput').value.trim();if(!no){toast('请输入办件编号','error');return}const r=await sb.from('citizen_applications').select('*,application_steps(*).order(step_order)').ilike('tracking_no',`%${no}%`).order('created_at',{ascending:false}).limit(1);const result=$('#trackResult');if(!r.data||r.data.length===0){result.innerHTML='<div class="card" style="text-align:center;color:var(--text3)"><div style="font-size:36px;margin-bottom:8px">📭</div><p>未找到匹配的办件记录</p></div>';return}const a=r.data[0];const steps=a.application_steps||[];result.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3>办件详情</h3>${statusBadge(a.status)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px;margin-bottom:20px"><div><span style="color:var(--text3)">办件编号：</span><strong>${a.tracking_no}</strong></div><div><span style="color:var(--text3)">事项名称：</span>${a.service_name}</div><div><span style="color:var(--text3)">申请人：</span>${a.citizen_name}</div><div><span style="color:var(--text3)">提交时间：</span>${formatDate(a.created_at)}</div></div><h4 style="margin-bottom:12px">办理流程</h4><div class="workflow-timeline">${steps.map(st=>{let cls='';if(st.status==='completed')cls='done';else if(st.status==='pending'||st.status==='processing')cls='current';const st2={waiting:'等待中',pending:'待处理',processing:'处理中',completed:'已完成',rejected:'已驳回'};return`<div class="wf-step ${cls}"><h4>${st.step_name}</h4><div style="font-size:12px;color:var(--text3);margin-top:4px">${st.operator?'操作人：'+st.operator+' · ':''}${st2[st.status]||st.status}${st.completed_at?' · '+formatDate(st.completed_at):''}</div>${st.remark?'<p>'+st.remark+'</p>':''}</div>`}).join('')}</div></div>`};
+const SPRITE_DEFEND = [
+  '...DDDD....',
+  '..DPPPPD...',
+  '.DPSSSPD...',
+  '.DPSSSPD...',
+  '.DPVVVPD...',
+  '..DPPPPD...',
+  '.DDPPPPDD..',
+  'DDPSSSPPDD.',
+  '.DPSSSPPD..',
+  '.DPSSSPPD..',
+  '..DPPPPPP..',
+  '..DDPPDD...',
+  '.DDD..DDD..',
+  '.PP....PP..',
+  '.PP....PP..',
+  '.PP....PP..',
+  '.PP....PP..',
+  '..P....P...',
+];
 
-async function checkAuth(){const{data:{session}}=await sb.auth.getSession();if(!session)return false;currentUser=session.user;const{data:staff}=await sb.from('approval_staff').select('*').eq('is_active',true).limit(1);staffInfo=staff?.[0]||null;return true}
-routes['/admin']=async()=>{const loggedIn=await checkAuth();if(loggedIn){location.hash='#/admin/dashboard';return}document.getElementById('app').innerHTML=`<div class="main-content"><div class="login-box"><h2>🔐 审批管理登录</h2><p>请使用审批账号登录管理系统</p><form onsubmit="adminLogin(event)"><div class="form-group"><label>邮箱</label><input id="loginEmail" type="email" required placeholder="请输入注册邮箱" /></div><div class="form-group"><label>密码</label><input id="loginPwd" type="password" required placeholder="请输入密码" /></div><button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px">登 录</button></form><p style="margin-top:16px;font-size:12px;text-align:center"><a href="#/">← 返回前台</a></p></div></div>`};
-window.adminLogin=async(e)=>{e.preventDefault();const{data,error}=await sb.auth.signInWithPassword({email:$('#loginEmail').value,password:$('#loginPwd').value});if(error){toast('登录失败：'+error.message,'error');return}currentUser=data.user;await sb.from('audit_logs').insert({action:'登录系统',target_type:'system',detail:`审批人员 ${data.user.email} 登录系统`,operator:data.user.email});toast('登录成功');location.hash='#/admin/dashboard'};
-function adminLayout(activeMenu,content){const menus=[{key:'dashboard',icon:'📊',label:'工作台',hash:'#/admin/dashboard'},{key:'applications',icon:'',label:'办件审批',hash:'#/admin/applications'},{key:'logs',icon:'',label:'操作日志',hash:'#/admin/logs'},{key:'settings',icon:'️',label:'系统设置',hash:'#/admin/settings'}];document.getElementById('app').innerHTML=`<div class="admin-layout"><div class="admin-sidebar"><div style="padding:16px 24px;font-size:16px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:8px">🏛️ 审批管理</div>${menus.map(m=>`<div class="menu-item ${activeMenu===m.key?'active':''}" onclick="location.hash='${m.hash}'"><span>${m.icon}</span>${m.label}</div>`).join('')}<div style="flex:1"></div><div class="menu-item" onclick="adminLogout()"><span>🚪</span>退出登录</div></div><div class="admin-content">${content}</div></div>`}
-window.adminLogout=async()=>{await sb.auth.signOut();currentUser=null;staffInfo=null;toast('已退出');location.hash='#/admin'};
-routes['/admin/dashboard']=async()=>{if(!await checkAuth()){location.hash='#/admin';return}const[pendingR,totalR,todayR,rejectR]=await Promise.all([sb.from('citizen_applications').select('id',{count:'exact',head:true}).eq('status','pending'),sb.from('citizen_applications').select('id',{count:'exact',head:true}),sb.from('citizen_applications').select('id',{count:'exact',head:true}).gte('created_at',new Date(new Date().setHours(0,0,0,0)).toISOString()),sb.from('citizen_applications').select('id',{count:'exact',head:true}).eq('status','rejected')]);adminLayout('dashboard',`<div class="admin-header"><h2>工作台</h2><span style="color:var(--text3);font-size:14px">欢迎，${currentUser.email}</span></div><div class="dashboard-grid"><div class="dash-card warn"><div class="dc-num">${pendingR.count||0}</div><div class="dc-label">待审批件</div></div><div class="dash-card"><div class="dc-num">${totalR.count||0}</div><div class="dc-label">总办件数</div></div><div class="dash-card ok"><div class="dc-num">${todayR.count||0}</div><div class="dc-label">今日新增</div></div><div class="dash-card err"><div class="dc-num">${rejectR.count||0}</div><div class="dc-label">已驳回</div></div></div><div class="card"><h3 style="margin-bottom:16px">最近待办</h3><div id="recentPending"><div class="empty-state"><p>加载中...</p></div></div></div>`);const r=await sb.from('citizen_applications').select('*').eq('status','pending').order('created_at',{ascending:true}).limit(5);const el=$('#recentPending');if(!el)return;if(!r.data||r.data.length===0){el.innerHTML='<div class="empty-state"><p>暂无待办件</p></div>';return}el.innerHTML=`<table><thead><tr><th>办件编号</th><th>事项</th><th>申请人</th><th>提交时间</th><th>操作</th></tr></thead><tbody>${r.data.map(a=>`<tr><td>${a.tracking_no}</td><td>${a.service_name}</td><td>${a.citizen_name}</td><td>${formatDate(a.created_at)}</td><td><button class="btn btn-primary btn-sm" onclick="location.hash='#/admin/review/${a.id}'">审批</button></td></tr>`).join('')}</tbody></table>`};
-routes['/admin/applications']=async()=>{if(!await checkAuth()){location.hash='#/admin';return}adminLayout('applications',`<div class="admin-header"><h2>办件审批</h2></div><div class="tab-bar" id="statusTabs"><div class="tab active" data-status="" onclick="switchTab(this)">全部</div><div class="tab" data-status="pending" onclick="switchTab(this)">待受理</div><div class="tab" data-status="processing" onclick="switchTab(this)">办理中</div><div class="tab" data-status="approved" onclick="switchTab(this)">已通过</div><div class="tab" data-status="rejected" onclick="switchTab(this)">已驳回</div></div><div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>办件编号</th><th>事项名称</th><th>申请人</th><th>电话</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead><tbody id="appTableBody"><tr><td colspan="7" style="text-align:center;padding:24px">加载中...</td></tr></tbody></table></div>`);loadApplications('')};
-window.switchTab=function(el){document.querySelectorAll('#statusTabs .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');loadApplications(el.dataset.status)};
-async function loadApplications(status){let query=sb.from('citizen_applications').select('*').order('created_at',{ascending:false});if(status)query=query.eq('status',status);const r=await query;const tbody=$('#appTableBody');if(!tbody)return;if(!r.data||r.data.length===0){tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text3)">暂无数据</td></tr>';return}tbody.innerHTML=r.data.map(a=>`<tr><td style="font-family:monospace;font-size:13px">${a.tracking_no}</td><td>${a.service_name}</td><td>${a.citizen_name}</td><td>${a.citizen_phone}</td><td>${statusBadge(a.status)}</td><td style="font-size:13px">${formatDate(a.created_at)}</td><td><button class="btn btn-primary btn-sm" onclick="location.hash='#/admin/review/${a.id}'">查看</button></td></tr>`).join('')};
-routes['/admin/review/:id']=async(id)=>{if(!await checkAuth()){location.hash='#/admin';return}const[appR,stepsR]=await Promise.all([sb.from('citizen_applications').select('*').eq('id',id).single(),sb.from('application_steps').select('*').eq('application_id',id).order('step_order')]);const a=appR.data;const steps=stepsR.data||[];if(!a){adminLayout('applications','<div class="empty-state"><p>办件不存在</p></div>');return}const matHtml=a.materials&&Object.keys(a.materials).length>0?Object.entries(a.materials).map(([k,v])=>v?`<div style="margin-bottom:8px"><span style="color:var(--text3)">${k.replace('material_','材料')}：</span>${v}</div>`:'').join(''):'<p style="color:var(--text3)">无</p>';adminLayout('applications',`<div class="admin-header"><h2>办件审批</h2><button class="btn btn-outline btn-sm" onclick="location.hash='#/admin/applications'">← 返回列表</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div class="card"><h3 style="margin-bottom:16px">📋 申请信息</h3><div style="font-size:14px;line-height:2"><div><span style="color:var(--text3)">办件编号：</span><strong>${a.tracking_no}</strong></div><div><span style="color:var(--text3)">事项名称：</span>${a.service_name}</div><div><span style="color:var(--text3)">申请人：</span>${a.citizen_name}</div><div><span style="color:var(--text3)">身份证号：</span>${a.citizen_id_no}</div><div><span style="color:var(--text3)">联系电话：</span>${a.citizen_phone}</div><div><span style="color:var(--text3)">提交时间：</span>${formatDate(a.created_at)}</div><div><span style="color:var(--text3)">当前状态：</span>${statusBadge(a.status)}</div>${a.remark?'<div><span style="color:var(--text3)">备注：</span>'+a.remark+'</div>':''}</div><h4 style="margin:16px 0 8px">申请材料</h4><div style="font-size:14px">${matHtml}</div></div><div><div class="card"><h3 style="margin-bottom:16px">📝 办理流程</h3><div class="workflow-timeline">${steps.map(st=>{let cls=st.status==='completed'?'done':(st.status==='pending'||st.status==='processing'?'current':'');const st2={waiting:'等待中',pending:'待处理',processing:'处理中',completed:'已完成'};return`<div class="wf-step ${cls}"><h4>${st.step_name}</h4><div style="font-size:12px;color:var(--text3);margin-top:4px">${st.operator?'操作人：'+st.operator+' · ':''}${st2[st.status]||st.status}</div>${st.remark?'<p>'+st.remark+'</p>':''}</div>`}).join('')}</div></div>${a.status!=='approved'&&a.status!=='rejected'&&a.status!=='completed'?`<div class="card"><h3 style="margin-bottom:16px">⚡ 审批操作</h3><div class="form-group"><label>审批意见</label><textarea id="approvalRemark" placeholder="请输入审批意见"></textarea></div><div style="display:flex;gap:12px">${a.status==='pending'?`<button class="btn btn-primary" style="flex:1" onclick="doApproval(${a.id},'accept')">受理</button>`:''}<button class="btn btn-primary" style="flex:1;background:#16a34a" onclick="doApproval(${a.id},'approve')">通过</button><button class="btn btn-primary" style="flex:1;background:#dc2626" onclick="doApproval(${a.id},'reject')">驳回</button></div></div>`:''}</div></div>`)};
-window.doApproval=async(appId,action)=>{const remark=$('#approvalRemark')?.value||'';const{data:appData}=await sb.from('citizen_applications').select('*').eq('id',appId).single();if(!appData){toast('办件不存在','error');return}let updates={},logAction='',stepUpdate={};if(action==='accept'){updates={status:'processing',current_step:2};stepUpdate={status:'completed',operator:currentUser.email,completed_at:new Date().toISOString(),remark:remark||'已受理'};logAction='受理办件'}else if(action==='approve'){updates={status:'approved',current_step:appData.total_steps};stepUpdate={status:'completed',operator:currentUser.email,completed_at:new Date().toISOString(),remark:remark||'审批通过'};logAction='审批通过'}else if(action==='reject'){updates={status:'rejected'};stepUpdate={status:'rejected',operator:currentUser.email,completed_at:new Date().toISOString(),remark:remark||'审批驳回'};logAction='驳回办件'}const{error}=await sb.from('citizen_applications').update(updates).eq('id',appId);if(error){toast('操作失败：'+error.message,'error');return}await sb.from('application_steps').update(stepUpdate).eq('application_id',appId).eq('step_order',appData.current_step);if(action==='accept'&&appData.total_steps>1)await sb.from('application_steps').update({status:'pending'}).eq('application_id',appId).eq('step_order',2);await sb.from('audit_logs').insert({action:logAction,target_type:'application',target_id:appId,detail:`${currentUser.email} 对办件 ${appData.tracking_no} ${logAction}${remark?'，意见：'+remark:''}`,operator:currentUser.email});toast('操作成功');location.hash=`#/admin/review/${appId}`;setTimeout(()=>router(),100)};
-routes['/admin/logs']=async()=>{if(!await checkAuth()){location.hash='#/admin';return}adminLayout('logs',`<div class="admin-header"><h2>操作日志</h2></div><div class="filter-bar"><select id="logActionFilter" onchange="loadLogs()"><option value="">全部操作</option><option value="提交申请">提交申请</option><option value="受理办件">受理办件</option><option value="审批通过">审批通过</option><option value="驳回办件">驳回办件</option><option value="登录系统">登录系统</option></select></div><div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>时间</th><th>操作类型</th><th>操作人</th><th>详情</th></tr></thead><tbody id="logTableBody"><tr><td colspan="4" style="text-align:center;padding:24px">加载中...</td></tr></tbody></table></div>`);loadLogs()};
-window.loadLogs=async()=>{const action=$('#logActionFilter')?.value||'';let query=sb.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(100);if(action)query=query.eq('action',action);const r=await query;const tbody=$('#logTableBody');if(!tbody)return;if(!r.data||r.data.length===0){tbody.innerHTML='<tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text3)">暂无日志</td></tr>';return}tbody.innerHTML=r.data.map(l=>`<tr><td style="font-size:13px;white-space:nowrap">${formatDate(l.created_at)}</td><td><span class="badge badge-${l.action.includes('驳回')?'rejected':l.action.includes('通过')?'approved':'processing'}">${l.action}</span></td><td>${l.operator}</td><td style="max-width:400px;overflow:hidden;text-overflow:ellipsis">${l.detail}</td></tr>`).join('')};
-routes['/admin/settings']=async()=>{if(!await checkAuth()){location.hash='#/admin';return}const{data:staff}=await sb.from('approval_staff').select('*').order('created_at');adminLayout('settings',`<div class="admin-header"><h2>系统设置</h2></div><div class="card"><h3 style="margin-bottom:16px">👥 审批人员管理</h3><table><thead><tr><th>姓名</th><th>角色</th><th>状态</th><th>创建时间</th></tr></thead><tbody>${(staff||[]).map(s=>`<tr><td>${s.name}</td><td>${s.role==='admin'?'管理员':'审批员'}</td><td><span class="badge badge-${s.is_active?'approved':'rejected'}">${s.is_active?'启用':'禁用'}</span></td><td>${formatDate(s.created_at)}</td></tr>`).join('')}</tbody></table><p style="margin-top:16px;font-size:13px;color:var(--text3)">提示：请在 Supabase 后台 Authentication 页面创建登录用户（邮箱+密码），并在 approval_staff 表中添加对应记录。</p></div><div class="card"><h3 style="margin-bottom:16px">🔧 系统信息</h3><div style="font-size:14px;line-height:2"><div><span style="color:var(--text3)">前端部署：</span>GitHub Pages</div><div><span style="color:var(--text3)">后端服务：</span>Supabase</div><div><span style="color:var(--text3)">当前用户：</span>${currentUser?.email}</div></div></div>`)};
+// ---- Resolve sprite color keys to actual colors ----
+function resolveSprite(sprite, colorSet) {
+  const { P, S, L, V, D, R } = colorSet;
+  const map = {
+    '.': null, 'P': P, 'S': S,
+    'L': L, 'V': V, 'D': D, 'R': R || D,
+  };
+  return sprite.map(row =>
+    row.split('').map(ch => map[ch] || null)
+  );
+}
 
-router();
+const COLOR_P1 = {
+  P: PALETTE.p1_primary, S: PALETTE.p1_secondary,
+  L: PALETTE.p1_light, V: PALETTE.p1_visor,
+  D: PALETTE.p1_dark, R: '#ff4444',
+};
+const COLOR_P2 = {
+  P: PALETTE.p2_primary, S: PALETTE.p2_secondary,
+  L: PALETTE.p2_light, V: PALETTE.p2_visor,
+  D: PALETTE.p2_dark, R: '#4488ff',
+};
+
+// ---- Particle system ----
+class Particle {
+  constructor(x, y, vx, vy, color, life, size) {
+    this.x = x; this.y = y;
+    this.vx = vx; this.vy = vy;
+    this.color = color;
+    this.life = life;
+    this.maxLife = life;
+    this.size = size || 1;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.05;
+    this.life--;
+  }
+  get alive() { return this.life > 0; }
+  get alpha() { return Math.max(0, this.life / this.maxLife); }
+}
+
+// ---- Floating damage text ----
+class FloatingText {
+  constructor(x, y, text, color, size) {
+    this.x = x; this.y = y;
+    this.text = text;
+    this.color = color;
+    this.size = size || 2;
+    this.life = 30;
+    this.maxLife = 30;
+    this.vy = -1;
+  }
+  update() {
+    this.y += this.vy;
+    this.vy *= 0.95;
+    this.life--;
+  }
+  get alive() { return this.life > 0; }
+  get alpha() { return Math.max(0, this.life / this.maxLife); }
+}
+
+// ---- Mecha class ----
+class Mecha {
+  constructor(x, y, colorSet, facingRight, controls) {
+    this.x = x;
+    this.y = y;
+    this.vx = 0;
+    this.vy = 0;
+    this.w = MECHA_W;
+    this.h = MECHA_H;
+    this.colorSet = colorSet;
+    this.facingRight = facingRight;
+    this.controls = controls;
+
+    this.hp = 100;
+    this.maxHp = 100;
+
+    this.state = 'idle'; // idle, walk, attack, defend, hit
+    this.stateTimer = 0;
+    this.attackCooldown = 0;
+    this.hitStun = 0;
+    this.walkCycle = 0;
+
+    this.onGround = false;
+    this.attackHit = false; // prevent multi-hit per attack
+
+    // Resolve sprites
+    this.sprites = {};
+    this._resolveSprites();
+
+    this.particles = [];
+    this.floatingTexts = [];
+    this.trail = [];
+  }
+
+  _resolveSprites() {
+    const cs = this.colorSet;
+    this.sprites = {
+      idle:   resolveSprite(SPRITE_IDLE, cs),
+      walk1:  resolveSprite(SPRITE_WALK1, cs),
+      walk2:  resolveSprite(SPRITE_WALK2, cs),
+      attack: resolveSprite(SPRITE_ATTACK, cs),
+      defend: resolveSprite(SPRITE_DEFEND, cs),
+    };
+  }
+
+  get currentSprite() {
+    switch (this.state) {
+      case 'attack': return this.sprites.attack;
+      case 'defend': return this.sprites.defend;
+      case 'walk':   return this.walkCycle < 0.5 ? this.sprites.walk1 : this.sprites.walk2;
+      default:       return this.sprites.idle;
+    }
+  }
+
+  get displayX() { return Math.round(this.x); }
+  get displayY() { return Math.round(this.y); }
+
+  get hurtBox() {
+    return { x: this.x + 2, y: this.y + 2, w: this.w - 4, h: this.h - 3 };
+  }
+
+  get attackBox() {
+    if (this.state !== 'attack') return null;
+    return {
+      x: this.facingRight ? this.x + this.w - 2 : this.x - 10,
+      y: this.y + 3,
+      w: 12, h: this.h - 6,
+    };
+  }
+
+  takeDamage(amount) {
+    let actualDamage = amount;
+    let blocked = false;
+
+    if (this.state === 'defend') {
+      actualDamage = Math.floor(amount * 0.3);
+      blocked = true;
+      // Shield spark particles
+      for (let i = 0; i < 8; i++) {
+        const dir = this.facingRight ? -1 : 1;
+        this.particles.push(new Particle(
+          this.x + (this.facingRight ? 0 : this.w),
+          this.y + this.h / 2,
+          dir * (2 + Math.random() * 3),
+          (Math.random() - 0.5) * 3,
+          PALETTE.shield, 15, 2
+        ));
+      }
+    } else {
+      // Hit flash particles
+      for (let i = 0; i < 6; i++) {
+        this.particles.push(new Particle(
+          this.x + this.w / 2 + (Math.random() - 0.5) * 4,
+          this.y + this.h / 2 + (Math.random() - 0.5) * 4,
+          (Math.random() - 0.5) * 4,
+          -Math.random() * 3,
+          PALETTE.hit_flash, 12, 2
+        ));
+      }
+    }
+
+    this.hp = Math.max(0, this.hp - actualDamage);
+
+    const dmgText = blocked ? `BLOCK ${actualDamage}` : `-${actualDamage}`;
+    this.floatingTexts.push(new FloatingText(
+      this.x + this.w / 2, this.y - 4, dmgText,
+      blocked ? PALETTE.shield : PALETTE.damage_text,
+      blocked ? 1 : 2
+    ));
+
+    if (!blocked) {
+      this.state = 'hit';
+      this.hitStun = 12;
+      const dir = this.facingRight ? -1 : 1;
+      this.vx = dir * 3;
+      this.vy = -1.5;
+    }
+
+    return actualDamage;
+  }
+
+  update(opponent) {
+    // Cooldowns
+    if (this.attackCooldown > 0) this.attackCooldown--;
+    if (this.hitStun > 0) this.hitStun--;
+    this.stateTimer++;
+
+    // Walk animation cycle
+    if (this.state === 'walk') {
+      this.walkCycle += 0.08;
+    } else {
+      this.walkCycle = 0;
+    }
+
+    // State transitions
+    if (this.state === 'attack' && this.stateTimer > 12) {
+      this.state = 'idle';
+      this.attackHit = false;
+    }
+    if (this.state === 'hit' && this.hitStun <= 0) {
+      this.state = 'idle';
+    }
+
+    // Physics
+    this.vy += 0.4; // gravity
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vx *= this.onGround ? 0.85 : 0.95;
+
+    // Ground collision
+    const groundY = H - 22;
+    if (this.y + this.h > groundY) {
+      this.y = groundY - this.h;
+      this.vy = 0;
+      this.onGround = true;
+    } else {
+      this.onGround = false;
+    }
+
+    // Wall bounds
+    this.x = Math.max(4, Math.min(W - this.w - 4, this.x));
+
+    // Attack trail
+    if (this.state === 'attack' && this.stateTimer < 6) {
+      this.trail.push({
+        x: this.displayX + this.w / 2,
+        y: this.displayY + this.h / 2,
+        life: 10,
+      });
+    }
+    this.trail = this.trail.filter(t => { t.life--; return t.life > 0; });
+
+    // Update particles
+    this.particles.forEach(p => p.update());
+    this.particles = this.particles.filter(p => p.alive);
+    this.floatingTexts.forEach(f => f.update());
+    this.floatingTexts = this.floatingTexts.filter(f => f.alive);
+
+    // Attack collision check
+    if (this.state === 'attack' && !this.attackHit && opponent.state !== 'ko') {
+      const ab = this.attackBox;
+      const hb = opponent.hurtBox;
+      if (ab && hb && boxOverlap(ab, hb)) {
+        const dist = Math.abs(this.x - opponent.x);
+        const dmg = dist < 20 ? 15 : 10;
+        opponent.takeDamage(dmg);
+        this.attackHit = true;
+      }
+    }
+  }
+
+  draw(ctx) {
+    const sprite = this.currentSprite;
+    const dx = this.displayX;
+    const dy = this.displayY;
+
+    // Trail
+    this.trail.forEach(t => {
+      ctx.globalAlpha = (t.life / 10) * 0.3;
+      ctx.fillStyle = this.colorSet.V;
+      ctx.fillRect(t.x, t.y, 2, 2);
+      ctx.globalAlpha = 1;
+    });
+
+    // Draw sprite pixels
+    for (let row = 0; row < sprite.length; row++) {
+      for (let col = 0; col < sprite[row].length; col++) {
+        const color = sprite[row][col];
+        if (!color) continue;
+        const sx = this.facingRight ? dx + col : dx + (this.w - 1 - col);
+        const sy = dy + row;
+        ctx.fillStyle = (this.state === 'hit' && this.hitStun % 4 < 2)
+          ? PALETTE.hit_flash : color;
+        ctx.fillRect(sx, sy, 1, 1);
+      }
+    }
+
+    // Attack slash effect
+    if (this.state === 'attack' && this.stateTimer < 6) {
+      ctx.globalAlpha = 0.6 - this.stateTimer / 10;
+      ctx.fillStyle = PALETTE.hit_flash;
+      const ax = this.facingRight ? dx + this.w : dx - 6;
+      ctx.fillRect(ax, dy + 5, 6, this.h - 10);
+      ctx.globalAlpha = 1;
+    }
+
+    // Defend shield effect
+    if (this.state === 'defend') {
+      ctx.globalAlpha = 0.3;
+      ctx.strokeStyle = PALETTE.shield;
+      ctx.lineWidth = 1;
+      const sx = this.facingRight ? dx + this.w : dx - 2;
+      ctx.strokeRect(sx - 1, dy, this.w + 2, this.h);
+      ctx.globalAlpha = 1;
+    }
+
+    // Particles
+    this.particles.forEach(p => {
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+    });
+    ctx.globalAlpha = 1;
+
+    // Floating texts
+    this.floatingTexts.forEach(f => {
+      ctx.globalAlpha = f.alpha;
+      ctx.fillStyle = f.color;
+      ctx.font = `bold ${f.size * 4}px monospace`;
+      ctx.textAlign = 'center';
+      ctx.fillText(f.text, Math.round(f.x), Math.round(f.y));
+    });
+    ctx.globalAlpha = 1;
+  }
+}
+
+function boxOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x &&
+         a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+// ---- Game class ----
+class Game {
+  constructor() {
+    this.p1 = new Mecha(50, H - 40, COLOR_P1, true, {
+      left: 'KeyA', right: 'KeyD', jump: 'KeyW',
+      attack: 'KeyF', defend: 'KeyS',
+    });
+    this.p2 = new Mecha(W - 50 - MECHA_W, H - 40, COLOR_P2, false, {
+      left: 'ArrowLeft', right: 'ArrowRight', jump: 'ArrowUp',
+      attack: 'KeyJ', defend: 'KeyK',
+    });
+
+    this.keys = {};
+    this.state = 'fight'; // fight, roundEnd, gameOver
+    this.round = 1;
+    this.maxRounds = 3;
+    this.p1Wins = 0;
+    this.p2Wins = 0;
+    this.roundWinner = null;
+    this.roundEndTimer = 0;
+
+    // Pre-generate background
+    this.bgBuildings = this._generateBuildings();
+    this.bgStars = this._generateStars();
+    this.bgWindows = this._generateWindows();
+
+    this.screenShake = 0;
+    this.flashTimer = 0;
+
+    this._setupControls();
+  }
+
+  _generateBuildings() {
+    const buildings = [];
+    let x = 0;
+    while (x < W) {
+      const bw = 16 + Math.floor(Math.random() * 20) * 2;
+      const bh = 20 + Math.floor(Math.random() * 30) * 2;
+      buildings.push({ x, w: bw, h: bh });
+      x += bw + 4;
+    }
+    return buildings;
+  }
+
+  _generateWindows() {
+    // Pre-generate window lit states so they don't flicker
+    const windows = [];
+    this.bgBuildings.forEach(b => {
+      const wlist = [];
+      for (let wy = 100 - b.h + 4; wy < 100 - 4; wy += 6) {
+        for (let wx = b.x + 2; wx < b.x + b.w - 2; wx += 4) {
+          wlist.push({ x: wx, y: wy, lit: Math.random() > 0.4 });
+        }
+      }
+      windows.push(wlist);
+    });
+    return windows;
+  }
+
+  _generateStars() {
+    const stars = [];
+    for (let i = 0; i < 30; i++) {
+      stars.push({
+        x: Math.random() * W, y: Math.random() * 60,
+        b: 0.3 + Math.random() * 0.7, phase: Math.random() * Math.PI * 2,
+      });
+    }
+    return stars;
+  }
+
+  _setupControls() {
+    window.addEventListener('keydown', (e) => {
+      this.keys[e.code] = true;
+      if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+        e.preventDefault();
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      this.keys[e.code] = false;
+    });
+  }
+
+  _handleInput(mecha, controls) {
+    if (mecha.hitStun > 0) return;
+    if (mecha.state === 'attack' && mecha.stateTimer < 8) return;
+
+    let moving = false;
+
+    if (this.keys[controls.left]) {
+      mecha.vx = -2.5;
+      moving = true;
+      mecha.facingRight = false;
+    }
+    if (this.keys[controls.right]) {
+      mecha.vx = 2.5;
+      moving = true;
+      mecha.facingRight = true;
+    }
+
+    if (this.keys[controls.jump] && mecha.onGround) {
+      mecha.vy = -6;
+      mecha.onGround = false;
+    }
+
+    if (this.keys[controls.attack] && mecha.attackCooldown <= 0 && mecha.state !== 'attack') {
+      mecha.state = 'attack';
+      mecha.stateTimer = 0;
+      mecha.attackCooldown = 20;
+      mecha.attackHit = false;
+    }
+
+    if (this.keys[controls.defend] && mecha.state !== 'attack') {
+      mecha.state = 'defend';
+    } else if (!this.keys[controls.defend] && mecha.state === 'defend') {
+      mecha.state = 'idle';
+    }
+
+    if (mecha.state === 'idle' && moving) mecha.state = 'walk';
+    else if (mecha.state === 'walk' && !moving) mecha.state = 'idle';
+  }
+
+  update() {
+    // Input
+    this._handleInput(this.p1, this.p1.controls);
+    this._handleInput(this.p2, this.p2.controls);
+
+    // Update mecha
+    this.p1.update(this.p2);
+    this.p2.update(this.p1);
+
+    // Prevent overlap
+    this._preventOverlap();
+
+    // Screen shake decay
+    if (this.screenShake > 0) this.screenShake *= 0.8;
+    if (this.screenShake < 0.1) this.screenShake = 0;
+    if (this.flashTimer > 0) this.flashTimer--;
+
+    // Round check
+    if (this.state === 'fight') {
+      if (this.p1.hp <= 0) this._endRound(this.p2);
+      else if (this.p2.hp <= 0) this._endRound(this.p1);
+    }
+
+    // Round end timer / space to continue
+    if (this.state === 'roundEnd') {
+      this.roundEndTimer--;
+      if (this.roundEndTimer <= 0 && this.keys['Space']) {
+        this._advanceMatch();
+      }
+    }
+
+    // Game over: auto restart after timer + space
+    if (this.state === 'gameOver' && this.gameOverTimer !== undefined) {
+      this.gameOverTimer--;
+    }
+  }
+
+  _preventOverlap() {
+    const a = this.p1, b = this.p2;
+    if (a.x < b.x + b.w && a.x + a.w > b.x &&
+        a.y < b.y + b.h && a.y + a.h > b.y) {
+      const overlap = (a.x + a.w / 2) - (b.x + b.w / 2);
+      if (overlap > 0) a.x = b.x + b.w;
+      else b.x = a.x + a.w;
+    }
+  }
+
+  _endRound(winner) {
+    this.state = 'roundEnd';
+    this.roundWinner = winner === this.p1 ? 1 : 2;
+    this.roundEndTimer = 60; // wait frames before allowing space to continue
+    this.screenShake = 4;
+    this.flashTimer = 10;
+    if (winner === this.p1) this.p1Wins++;
+    else this.p2Wins++;
+  }
+
+  _advanceMatch() {
+    if (this.p1Wins >= Math.ceil(this.maxRounds / 2) ||
+        this.p2Wins >= Math.ceil(this.maxRounds / 2)) {
+      this.state = 'gameOver';
+      this.gameOverTimer = 180;
+    } else {
+      this._resetRound();
+    }
+  }
+
+  _resetRound() {
+    this.round++;
+    this.p1 = new Mecha(50, H - 40, COLOR_P1, true, this.p1.controls);
+    this.p2 = new Mecha(W - 50 - MECHA_W, H - 40, COLOR_P2, false, this.p2.controls);
+    this.state = 'fight';
+    this.roundWinner = null;
+  }
+
+  _restartGame() {
+    this.round = 1;
+    this.p1Wins = 0;
+    this.p2Wins = 0;
+    this._resetRound();
+    this.state = 'fight';
+  }
+
+  draw() {
+    ctx.save();
+
+    // Screen shake
+    if (this.screenShake > 0.5) {
+      ctx.translate(
+        (Math.random() - 0.5) * this.screenShake * 2,
+        (Math.random() - 0.5) * this.screenShake * 2
+      );
+    }
+
+    // ---- Background ----
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, 100);
+    skyGrad.addColorStop(0, PALETTE.sky_top);
+    skyGrad.addColorStop(1, PALETTE.sky_bot);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, 100);
+
+    // Stars (twinkle via sin)
+    this.bgStars.forEach(s => {
+      ctx.globalAlpha = s.b * (0.7 + 0.3 * Math.sin(Date.now() / 1000 + s.phase));
+      ctx.fillStyle = PALETTE.white;
+      ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
+    });
+    ctx.globalAlpha = 1;
+
+    // Buildings & windows
+    this.bgBuildings.forEach((b, bi) => {
+      const shade = bi % 3 === 0 ? PALETTE.building1 :
+                    bi % 3 === 1 ? PALETTE.building2 : PALETTE.building3;
+      ctx.fillStyle = shade;
+      ctx.fillRect(b.x, 100 - b.h, b.w, b.h);
+
+      // Windows (pre-generated)
+      (this.bgWindows[bi] || []).forEach(w => {
+        ctx.fillStyle = w.lit ? PALETTE.window_lit : PALETTE.window_dark;
+        ctx.fillRect(w.x, w.y, 2, 3);
+      });
+    });
+
+    // Ground
+    ctx.fillStyle = PALETTE.ground;
+    ctx.fillRect(0, H - 22, W, 22);
+    ctx.fillStyle = PALETTE.ground_line;
+    ctx.fillRect(0, H - 22, W, 1);
+
+    for (let i = 0; i < 8; i++) {
+      const gx = (i * 40 + 5) % W;
+      ctx.fillStyle = PALETTE.ground_line;
+      ctx.fillRect(gx, H - 20, 2, 1);
+      ctx.fillRect(gx + 10, H - 15, 3, 1);
+    }
+
+    // ---- Mecha ----
+    this.p1.draw(ctx);
+    this.p2.draw(ctx);
+
+    // ---- UI ----
+    this._drawUI();
+    if (this.state === 'roundEnd') this._drawRoundEnd();
+    if (this.state === 'gameOver') this._drawGameOver();
+
+    // White flash on hit
+    if (this.flashTimer > 0) {
+      ctx.globalAlpha = (this.flashTimer / 10) * 0.5;
+      ctx.fillStyle = PALETTE.white;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1;
+    }
+
+    ctx.restore();
+  }
+
+  _drawUI() {
+    const barW = 80, barH = 6, barY = 6;
+
+    // P1 HP bar
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(10, barY, barW + 4, barH + 4);
+    ctx.fillStyle = '#333';
+    ctx.fillRect(12, barY + 2, barW, barH);
+    const p1pct = this.p1.hp / this.p1.maxHp;
+    ctx.fillStyle = p1pct > 0.5 ? '#44ff44' : p1pct > 0.25 ? '#ffaa00' : '#ff3333';
+    ctx.fillRect(12, barY + 2, barW * p1pct, barH);
+    ctx.strokeStyle = '#666';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(12, barY + 2, barW, barH);
+
+    // P2 HP bar
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(W - 10 - barW - 4, barY, barW + 4, barH + 4);
+    ctx.fillStyle = '#333';
+    ctx.fillRect(W - 10 - barW, barY + 2, barW, barH);
+    const p2pct = this.p2.hp / this.p2.maxHp;
+    ctx.fillStyle = p2pct > 0.5 ? '#44ff44' : p2pct > 0.25 ? '#ffaa00' : '#ff3333';
+    ctx.fillRect(W - 10 - barW, barY + 2, barW * p2pct, barH);
+    ctx.strokeStyle = '#666';
+    ctx.strokeRect(W - 10 - barW, barY + 2, barW, barH);
+
+    // HP numbers
+    ctx.fillStyle = '#aaa';
+    ctx.font = '4px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`P1 ${this.p1.hp}`, 12, barY + 14);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${this.p2.hp} P2`, W - 12, barY + 14);
+
+    // Round & score
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#888';
+    ctx.font = '4px monospace';
+    ctx.fillText(`ROUND ${this.round}`, W / 2, 8);
+    ctx.fillStyle = '#4488ff';
+    ctx.fillText(`★ ${this.p1Wins}`, W / 2 - 20, 16);
+    ctx.fillStyle = '#ff3355';
+    ctx.fillText(`${this.p2Wins} ★`, W / 2 + 20, 16);
+    ctx.fillStyle = '#555';
+    ctx.font = '3px monospace';
+    ctx.fillText('VS', W / 2, 16);
+
+    // Portraits
+    this._drawPortrait(6, barY + 18, COLOR_P1, true);
+    this._drawPortrait(W - 6 - MECHA_W * 0.6, barY + 18, COLOR_P2, false);
+  }
+
+  _drawPortrait(x, y, colorSet, facingRight) {
+    const small = resolveSprite(SPRITE_IDLE, colorSet);
+    const scale = 0.6;
+    for (let row = 0; row < small.length; row++) {
+      for (let col = 0; col < small[row].length; col++) {
+        const color = small[row][col];
+        if (!color) continue;
+        ctx.fillStyle = color;
+        const sx = facingRight
+          ? x + col * scale
+          : x + (MECHA_W - 1 - col) * scale;
+        ctx.fillRect(Math.round(sx), Math.round(y + row * scale), Math.ceil(scale), Math.ceil(scale));
+      }
+    }
+  }
+
+  _drawRoundEnd() {
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.fillRect(0, 60, W, 30);
+    ctx.textAlign = 'center';
+    ctx.font = '8px monospace';
+    ctx.fillStyle = this.roundWinner === 1 ? '#4488ff' : '#ff3355';
+    ctx.fillText(`P${this.roundWinner} WIN!`, W / 2, 80);
+    ctx.font = '4px monospace';
+    ctx.fillStyle = '#ccc';
+    ctx.fillText('PRESS SPACE TO CONTINUE', W / 2, 95);
+  }
+
+  _drawGameOver() {
+    ctx.fillStyle = 'rgba(0,0,0,0.7)';
+    ctx.fillRect(0, 50, W, 40);
+    ctx.textAlign = 'center';
+    ctx.font = '10px monospace';
+    const winner = this.p1Wins > this.p2Wins ? 1 : 2;
+    ctx.fillStyle = winner === 1 ? '#4488ff' : '#ff3355';
+    ctx.fillText(`P${winner} CHAMPION!`, W / 2, 75);
+    ctx.font = '4px monospace';
+    ctx.fillStyle = '#888';
+    ctx.fillText(`FINAL: P1 ${this.p1Wins} - ${this.p2Wins} P2`, W / 2, 90);
+
+    if (this.gameOverTimer <= 0) {
+      ctx.fillStyle = '#aaa';
+      ctx.fillText('PRESS SPACE TO RESTART', W / 2, 100);
+      if (this.keys['Space']) {
+        this._restartGame();
+      }
+    }
+  }
+}
+
+// ---- Boot ----
+const game = new Game();
+
+function gameLoop() {
+  game.update();
+  game.draw();
+  requestAnimationFrame(gameLoop);
+}
+
+gameLoop();
+
+console.log('=== 像素机甲对战 Pixel Mecha Battle ===');
+console.log('P1: WASD 移动跳跃, F 攻击, S 防御');
+console.log('P2: 方向键 移动跳跃, J 攻击, K 防御');
 </script>
 </body>
 </html>
